@@ -1,0 +1,135 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Width="880" Height="540" WindowStyle="None" AllowsTransparency="True" Background="Transparent" ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen"
+        FontFamily="Segoe UI, Microsoft YaHei UI" FontSize="14" Foreground="#F3F5F6" TextOptions.TextFormattingMode="Display" UseLayoutRounding="True">
+  <!-- Tasarım: Joune-Installer-Design, B · Rota. Ölçü ve renkler B/stil.css ile aynıdır. Harita B/index.html çiziminden aktarıldı. -->
+  <Window.Resources>
+    <Style x:Key="Odak"><Setter Property="Control.Template"><Setter.Value><ControlTemplate><Border CornerRadius="10" BorderBrush="#F3F5F6" BorderThickness="2" Margin="-4"/></ControlTemplate></Setter.Value></Setter></Style>
+    <Style x:Key="Ana" TargetType="Button">
+      <Setter Property="Foreground" Value="#2A0616"/><Setter Property="Background" Value="#FF5FA2"/><Setter Property="FontWeight" Value="Bold"/><Setter Property="FontSize" Value="15"/><Setter Property="Height" Value="50"/>
+      <Setter Property="Cursor" Value="Hand"/><Setter Property="FocusVisualStyle" Value="{StaticResource Odak}"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+        <Border x:Name="g" CornerRadius="7" Background="{TemplateBinding Background}" Padding="14,0"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="g" Property="Background" Value="#FF7DB4"/></Trigger>
+          <Trigger Property="IsPressed" Value="True"><Setter TargetName="g" Property="Background" Value="#E24A8B"/></Trigger>
+          <Trigger Property="IsEnabled" Value="False"><Setter TargetName="g" Property="Background" Value="#262B31"/><Setter Property="Foreground" Value="#9EA8B1"/></Trigger>
+        </ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="Yan" TargetType="Button">
+      <Setter Property="Foreground" Value="#F3F5F6"/><Setter Property="Height" Value="34"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FocusVisualStyle" Value="{StaticResource Odak}"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+        <Border x:Name="g" CornerRadius="7" Background="#262B31" Padding="14,0"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="g" Property="Background" Value="#363D45"/></Trigger>
+          <Trigger Property="IsEnabled" Value="False"><Setter TargetName="g" Property="Opacity" Value="0.45"/></Trigger>
+        </ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="Cubuk" TargetType="Button">
+      <Setter Property="Width" Value="34"/><Setter Property="Height" Value="34"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FocusVisualStyle" Value="{StaticResource Odak}"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+        <Border x:Name="g" CornerRadius="8" Background="#01FFFFFF"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+        <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="g" Property="Background" Value="#363D45"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style TargetType="ComboBoxItem">
+      <Setter Property="Foreground" Value="#F3F5F6"/><Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBoxItem">
+        <Border x:Name="g" Background="Transparent" CornerRadius="7" Padding="10,8"><ContentPresenter/></Border>
+        <ControlTemplate.Triggers><Trigger Property="IsSelected" Value="True"><Setter TargetName="g" Property="TextElement.Foreground" Value="#FF5FA2"/></Trigger>
+          <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="g" Property="Background" Value="#363D45"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style TargetType="ComboBox">
+      <Setter Property="Foreground" Value="#F3F5F6"/><Setter Property="Background" Value="#262B31"/><Setter Property="Tag" Value="7"/><Setter Property="Height" Value="40"/><Setter Property="MaxDropDownHeight" Value="236"/><Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Odak}"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBox"><Border CornerRadius="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Background="#14171B"><Grid x:Name="ic">
+        <ToggleButton Focusable="False" ClickMode="Press" Background="{TemplateBinding Background}" Tag="{TemplateBinding Tag}" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+          <ToggleButton.Template><ControlTemplate TargetType="ToggleButton">
+            <Border x:Name="g" CornerRadius="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Background="{TemplateBinding Background}">
+              <Path Data="M0,0 L5,5 L10,0" Stroke="#B9C0C7" StrokeThickness="1.5" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,2,14,0"/></Border>
+            <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="g" Property="Background" Value="#363D45"/></Trigger></ControlTemplate.Triggers></ControlTemplate></ToggleButton.Template></ToggleButton>
+        <ContentPresenter IsHitTestVisible="False" Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" Margin="14,0,34,0" VerticalAlignment="Center"/>
+        <Popup x:Name="PART_Popup" AllowsTransparency="True" Placement="Bottom" HorizontalOffset="-16" Focusable="False" IsOpen="{TemplateBinding IsDropDownOpen}">
+          <Grid Margin="16,6,16,24"><Border Background="#2B3138" CornerRadius="11"><Border.Effect><DropShadowEffect BlurRadius="20" ShadowDepth="6" Direction="270" Opacity="0.5"/></Border.Effect></Border>
+          <Border MinWidth="{TemplateBinding ActualWidth}" MaxHeight="{TemplateBinding MaxDropDownHeight}" Background="#2B3138" CornerRadius="11" Padding="6">
+            <ScrollViewer VerticalScrollBarVisibility="Auto"><ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained"/></ScrollViewer></Border></Grid></Popup>
+      </Grid></Border><ControlTemplate.Triggers><Trigger Property="IsEnabled" Value="False"><Setter TargetName="ic" Property="Opacity" Value="0.55"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style TargetType="ScrollBar"><Setter Property="Width" Value="8"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollBar">
+      <Track x:Name="PART_Track" IsDirectionReversed="True"><Track.Thumb><Thumb><Thumb.Template><ControlTemplate TargetType="Thumb"><Border CornerRadius="3" Background="#5D666F" Margin="3,0,0,0"/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb></Track>
+      </ControlTemplate></Setter.Value></Setter></Style>
+    <Style x:Key="Etiket" TargetType="TextBlock"><Setter Property="Foreground" Value="#9EA8B1"/><Setter Property="FontSize" Value="13"/><Setter Property="Height" Value="18"/></Style>
+    <Style x:Key="Bilgi" TargetType="TextBlock"><Setter Property="VerticalAlignment" Value="Center"/><Setter Property="TextWrapping" Value="Wrap"/></Style>
+    <Style x:Key="Cizgi" TargetType="Border"><Setter Property="Width" Value="4"/><Setter Property="Background" Value="#262B31"/><Setter Property="HorizontalAlignment" Value="Left"/><Setter Property="Margin" Value="5.5,12,0,-9"/></Style>
+    <Style x:Key="Halka" TargetType="Ellipse"><Setter Property="Width" Value="23"/><Setter Property="Height" Value="23"/><Setter Property="Fill" Value="#14171B"/><Setter Property="HorizontalAlignment" Value="Left"/><Setter Property="VerticalAlignment" Value="Top"/><Setter Property="Margin" Value="-4,-1,0,0"/></Style>
+    <Style x:Key="Isik" TargetType="Ellipse"><Setter Property="Width" Value="15"/><Setter Property="Height" Value="15"/><Setter Property="Fill" Value="#5D666F"/><Setter Property="HorizontalAlignment" Value="Left"/><Setter Property="VerticalAlignment" Value="Top"/><Setter Property="Margin" Value="0,3,0,0"/></Style>
+  </Window.Resources>
+  <Grid Width="880" Height="540">
+    <Grid.Clip><RectangleGeometry Rect="0,0,880,540" RadiusX="14" RadiusY="14"/></Grid.Clip>
+      <Canvas x:Name="Sahne" IsHitTestVisible="False">
+        <!-- Hareketsiz harita bir kez çizilir ve bellekte tutulur; yoksa ok her adımında bütün yollar yeniden çizilir. -->
+        <Canvas x:Name="Harita" Width="880" Height="540" ClipToBounds="True" Background="#0F3A42"><Canvas><Canvas.RenderTransform><RotateTransform Angle="-13" CenterX="640" CenterY="270"/></Canvas.RenderTransform>
+          <Path Data="M690-200C676-110 706-70 700-10S722 70 712 130s-24 60-16 110 30 60 22 120-30 60-20 120 24 80 14 260h30c10-180-24-200-14-260s38-60 30-120-32-70-24-110 24-60 26-110-14-80-10-140-30-80-14-190z" Fill="#14474F"/>
+          <Canvas Clip="M100-200H690C676-110 706-70 700-10S722 70 712 130s-24 60-16 110 30 60 22 120-30 60-20 120 24 80 14 260H100z">
+            <Path Data="M0-300h1000v1200H0z" Fill="#22262B"/>
+            <Path Data="M596 136h68v88h-68zM420 356h104v88H420zM440-40h84v90h-84z" Fill="#23382F"/>
+            <Path Data="M300-120V700M335-120V700M370-120V700M405-120V700M440-120V700M475-120V700M510-120V700M545-120V700M580-120V700M615-120V700M650-120V700M685-120V700M720-120V700M755-120V700M790-120V700M825-120V700M860-120V700M895-120V700M930-120V700M965-120V700M200 -60H720M200 -30H720M200 0H720M200 30H720M200 60H720M200 90H720M200 120H720M200 150H720M200 180H720M200 210H720M200 240H720M200 270H720M200 300H720M200 330H720M200 360H720M200 390H720M200 420H720M200 450H720M200 480H720M200 510H720M200 540H720M200 570H720M200 600H720M200 630H720" Stroke="#31373E" StrokeThickness="5"/>
+            <Path Data="M598 138h64v84h-64zM422 358h100v84H422z" Fill="#23382F"/>
+            <Path Data="M455 380c18-10 46-4 50 12s-20 30-40 24-26-28-10-36z" Fill="#0F3A42"/>
+            <Path Data="M560-200V760M665-200V760M455-200V760M100 450H740M100 330H740M100 225H740M100 120H740M100 0H740" Stroke="#4A525B" StrokeThickness="11"/>
+            <Path Data="M380 760C420 600 610 560 612 400S500 160 520 40 640-90 650-220" Stroke="#5B646E" StrokeThickness="16"/>
+            <Path Data="M380 760C420 600 610 560 612 400S500 160 520 40 640-90 650-220" Stroke="#22262B" StrokeThickness="2"/></Canvas>
+          <Canvas Clip="M764-200C742-100 752-20 748 60s-8 80 0 150 22 90 14 160-6 90-24 130 60 40 74-30 8-110 20-190-14-120-6-210 14-130 6-270z">
+            <Path Data="M700-300h200v1100H700z" Fill="#CDB48A"/>
+            <Path Data="M700-300H800C790-60 814 60 808 200S822 420 806 520 790 700 786 800H700z" Fill="#22262B"/>
+            <Path Data="M788-200V760M700 -60H806M700 -30H806M700 0H806M700 30H806M700 60H806M700 90H806M700 120H806M700 150H806M700 180H806M700 210H806M700 240H806M700 270H806M700 300H806M700 330H806M700 360H806M700 390H806M700 420H806M700 450H806M700 480H806M700 510H806M700 540H806M700 570H806M700 600H806M700 630H806" Stroke="#31373E" StrokeThickness="5"/>
+            <Path Data="M770-200V760" Stroke="#4A525B" StrokeThickness="11"/></Canvas>
+          <Path Data="M690 225h84M690 0h84M676 450h96" Stroke="#4A525B" StrokeThickness="11"/>
+        </Canvas></Canvas>
+        <Canvas><Canvas.RenderTransform><RotateTransform Angle="-13" CenterX="640" CenterY="270"/></Canvas.RenderTransform>
+          <Path Data="M470 450H560V330H665V225H770V120" Stroke="#8B3560" StrokeThickness="9" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+          <Path x:Name="Rota" Data="M470 450H560V330H665V225H770V120" Stroke="#FF5FA2" StrokeThickness="9" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeDashCap="Round"/>
+          <Canvas><Canvas.RenderTransform><TransformGroup><RotateTransform Angle="13"/><TranslateTransform X="560" Y="330"/></TransformGroup></Canvas.RenderTransform>
+            <Ellipse x:Name="DurakPortDaire" Canvas.Left="-15" Canvas.Top="-15" Width="30" Height="30" Fill="#14171B" Stroke="#8B3560" StrokeThickness="4"/>
+            <Path x:Name="DurakPortOnay" Data="M-5 0L-1.4 4 6 -4" Stroke="#2A0616" StrokeThickness="3" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Visibility="Hidden"/>
+            <Path x:Name="DurakPortGolge" Stroke="#14171B" StrokeThickness="5" StrokeLineJoin="Round"/><Path x:Name="DurakPortYazi" Fill="#F3F5F6"/></Canvas>
+          <Canvas><Canvas.RenderTransform><TransformGroup><RotateTransform Angle="13"/><TranslateTransform X="665" Y="225"/></TransformGroup></Canvas.RenderTransform>
+            <Ellipse x:Name="DurakViseDaire" Canvas.Left="-15" Canvas.Top="-15" Width="30" Height="30" Fill="#14171B" Stroke="#8B3560" StrokeThickness="4"/>
+            <Path x:Name="DurakViseOnay" Data="M-5 0L-1.4 4 6 -4" Stroke="#2A0616" StrokeThickness="3" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Visibility="Hidden"/>
+            <Path x:Name="DurakViseGolge" Stroke="#14171B" StrokeThickness="5" StrokeLineJoin="Round"/><Path x:Name="DurakViseYazi" Fill="#F3F5F6"/></Canvas>
+          <Canvas><Canvas.RenderTransform><TransformGroup><RotateTransform Angle="13"/><TranslateTransform X="770" Y="120"/></TransformGroup></Canvas.RenderTransform>
+            <Ellipse x:Name="DurakModDaire" Canvas.Left="-15" Canvas.Top="-15" Width="30" Height="30" Fill="#14171B" Stroke="#8B3560" StrokeThickness="4"/>
+            <Path x:Name="DurakModOnay" Data="M-5 0L-1.4 4 6 -4" Stroke="#2A0616" StrokeThickness="3" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Visibility="Hidden"/>
+            <Path x:Name="DurakModGolge" Stroke="#14171B" StrokeThickness="5" StrokeLineJoin="Round"/><Path x:Name="DurakModYazi" Fill="#F3F5F6"/></Canvas>
+          <Canvas><Canvas.RenderTransform><TransformGroup><RotateTransform x:Name="OkYon"/><TranslateTransform x:Name="OkYer"/></TransformGroup></Canvas.RenderTransform>
+            <Ellipse Canvas.Left="-19" Canvas.Top="-19" Width="38" Height="38" Fill="#FF5FA2" Opacity="0.3"/>
+            <Path Data="M15 0L-10 11 -5 0 -10 -11z" Fill="White" Stroke="#14171B" StrokeThickness="2" StrokeLineJoin="Round"/></Canvas>
+        </Canvas>
+      </Canvas>
+      <Border x:Name="Panel" Width="400" HorizontalAlignment="Left" Background="#14171B" Padding="30,30,30,28"><DockPanel LastChildFill="False">
+        <StackPanel DockPanel.Dock="Top"><TextBlock x:Name="ModAdi" FontSize="38" FontWeight="Bold" TextWrapping="Wrap" LineHeight="38" LineStackingStrategy="BlockLineHeight"/><TextBlock x:Name="ModAlt" FontSize="15" Foreground="#9EA8B1" Margin="0,7,0,0" TextWrapping="Wrap"/></StackPanel>
+        <StackPanel x:Name="Duraklar" DockPanel.Dock="Top" Margin="0,26,0,0">
+          <Grid><Border Style="{StaticResource Cizgi}"/><Ellipse Style="{StaticResource Halka}"/><Ellipse x:Name="PortIsik" Style="{StaticResource Isik}"/>
+            <StackPanel Margin="32,0,0,18"><TextBlock x:Name="PortEtiket" Style="{StaticResource Etiket}"/><ComboBox x:Name="PortSec" Margin="0,5,0,5"/><TextBlock x:Name="KlasorEtiket" Visibility="Collapsed"/>
+              <DockPanel MinHeight="34"><Button x:Name="KlasorSec" Style="{StaticResource Yan}" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="12,0,0,0"/><TextBlock x:Name="PortBilgi" Style="{StaticResource Bilgi}" MaxHeight="76" TextTrimming="CharacterEllipsis"/></DockPanel></StackPanel></Grid>
+          <Grid><Border Style="{StaticResource Cizgi}"/><Ellipse Style="{StaticResource Halka}"/><Ellipse x:Name="ViseIsik" Style="{StaticResource Isik}"/>
+            <StackPanel Margin="32,0,0,18"><TextBlock Text="VISE" Style="{StaticResource Etiket}"/>
+              <DockPanel MinHeight="34" Margin="0,5,0,0"><Button x:Name="ViseDugme" Style="{StaticResource Yan}" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="12,0,0,0"/><TextBlock x:Name="ViseBilgi" Style="{StaticResource Bilgi}"/></DockPanel></StackPanel></Grid>
+          <Grid><Ellipse Style="{StaticResource Halka}"/><Ellipse x:Name="ModIsik" Style="{StaticResource Isik}"/>
+            <StackPanel Margin="32,0,0,0"><TextBlock Text="Mod" Style="{StaticResource Etiket}"/>
+              <DockPanel MinHeight="34" Margin="0,5,0,0"><Button x:Name="Kaldir" Style="{StaticResource Yan}" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="12,0,0,0"/><TextBlock x:Name="ModBilgi" Style="{StaticResource Bilgi}"/></DockPanel></StackPanel></Grid>
+        </StackPanel>
+        <Button x:Name="Kur" Style="{StaticResource Ana}" DockPanel.Dock="Bottom" IsDefault="True"/>
+        <TextBlock x:Name="Durum" DockPanel.Dock="Bottom" FontSize="13" Foreground="#9EA8B1" TextWrapping="Wrap" Margin="0,8,0,10" AutomationProperties.LiveSetting="Polite"/>
+        <Grid x:Name="Ilerleme" DockPanel.Dock="Bottom" Height="4" Visibility="Hidden"><Border CornerRadius="2" Background="#262B31"/><Border x:Name="IlerlemeDolu" CornerRadius="2" Width="0" HorizontalAlignment="Left" Background="#FF5FA2"/></Grid>
+      </DockPanel></Border>
+      <Border x:Name="Soru" Visibility="Collapsed" Width="400" HorizontalAlignment="Left" Background="#14171B" Padding="30,0" KeyboardNavigation.TabNavigation="Cycle"><StackPanel VerticalAlignment="Center">
+        <TextBlock x:Name="SoruBaslik" FontSize="30" FontWeight="Bold" TextWrapping="Wrap" LineHeight="34" LineStackingStrategy="BlockLineHeight"/>
+        <ScrollViewer MaxHeight="240" VerticalScrollBarVisibility="Auto" Margin="0,12,0,26"><TextBlock x:Name="SoruMetin" TextWrapping="Wrap" LineHeight="22"/></ScrollViewer>
+        <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><Button x:Name="Evet" Style="{StaticResource Ana}"/><Button x:Name="Hayir" Grid.Column="1" Style="{StaticResource Yan}" Height="50" Margin="10,0,0,0"/></Grid>
+      </StackPanel></Border>
+      <Border x:Name="Tutamac" Background="#01000000" Height="52" VerticalAlignment="Top"/>
+      <ComboBox x:Name="DilSec" Width="136" Height="38" FontSize="13" Background="#14171B" Tag="10" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,14,96,0"/>
+      <Border Background="#14171B" CornerRadius="10" Padding="2" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,14,14,0"><StackPanel Orientation="Horizontal">
+        <Button x:Name="Alta" Style="{StaticResource Cubuk}"><Rectangle Width="10" Height="1.5" Fill="#F3F5F6"/></Button>
+        <Button x:Name="Kapat" Style="{StaticResource Cubuk}" Margin="4,0,0,0"><Path Data="M0,0 L9,9 M9,0 L0,9" Stroke="#F3F5F6" StrokeThickness="1.5"/></Button></StackPanel></Border>
+  </Grid>
+</Window>

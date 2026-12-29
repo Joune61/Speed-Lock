@@ -1,0 +1,41 @@
+local T = require("vise_test")
+local SINIR = "ENTITY::SET_ENTITY_MAX_SPEED"
+local function sonSinir() local c = T.calls(SINIR, "h,f32"); return #c > 0 and c[#c][2] or nil end
+local function hazirla(kmh)
+    T.reset()
+    T.fake("PLAYER::PLAYER_PED_ID", "h", 1)
+    T.fake("PED::IS_PED_IN_ANY_VEHICLE", "b", true)
+    T.fake("PED::GET_VEHICLE_PED_IS_USING", "h", 50)
+    T.fake("VEHICLE::GET_PED_IN_VEHICLE_SEAT", "h", 1)
+    T.fake("ENTITY::GET_ENTITY_MODEL", "u64", 1001)
+    T.fake("VEHICLE::IS_THIS_MODEL_A_CAR", "b", true)
+    T.fake("ENTITY::GET_ENTITY_SPEED", "f32", kmh / 3.6)
+    T.wait(50)
+end
+
+T.test("ayar dosyası ilk açılışta varsayılanlarla oluşur", function()
+    T.wait(500)
+    local d, var = T.storage_read("Speed_Lock")
+    T.truthy(var)
+    T.equal(d, { key = "auto", controller = "none", unit = "kmh", min_speed = 20, sound = "on", show_icon = "on", unlock_on_wanted = "on" })
+end)
+
+T.test("tuş, kol, en düşük hız ve polis ayarı dosyadan gelir", function()
+    T.storage_seed("Speed_Lock", { key = "l", controller = "DPAD_UP", min_speed = 50, unlock_on_wanted = "off" })
+    T.reload("Speed_Lock")
+    hazirla(80)
+    T.press("Y"); T.wait(50); T.assert_not_called(SINIR)
+    T.press("L"); T.wait(50); T.near(sonSinir(), 80 / 3.6, 0.01)
+    T.fake("PLAYER::GET_PLAYER_WANTED_LEVEL", "i32", 2); T.wait(1200)
+    T.truthy(sonSinir() > 0, "polis ayarı kapalıyken kilit kalmalı")
+    T.pad_press("DPAD_UP"); T.wait(50); T.equal(sonSinir(), -1)
+    hazirla(40); T.press("L"); T.wait(50); T.assert_not_called(SINIR)
+end)
+
+T.test("tanınmayan değerler varsayılana döner ve günlüğe yazılır", function()
+    T.storage_seed("Speed_Lock", { key = "YOKBOYLE", controller = 7, unit = "knot", min_speed = "abc", unlock_on_wanted = "belki" })
+    T.reload("Speed_Lock")
+    hazirla(80)
+    T.press("Y"); T.wait(50); T.near(sonSinir(), 80 / 3.6, 0.01)
+    for _, ad in ipairs({ "key", "controller", "unit", "min_speed", "unlock_on_wanted" }) do T.logged("ayar tanınmadı: " .. ad) end
+end)

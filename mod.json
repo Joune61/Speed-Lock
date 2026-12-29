@@ -1,0 +1,25 @@
+{
+  "ad": "Speed Lock",
+  "surum": "1.0.0",
+  "ana": "scripts/Speed_Lock.luau",
+  "alt": {
+    "tr": "Aracın en yüksek hızını tek tuşla sınırlar",
+    "en": "Limits your top speed with one key",
+    "de": "Begrenzt dein Höchsttempo per Tastendruck",
+    "fr": "Limite votre vitesse maximale avec une touche",
+    "es": "Limita tu velocidad máxima con una tecla",
+    "pt": "Limita sua velocidade máxima com uma tecla",
+    "ru": "Ограничивает скорость одной клавишей",
+    "zh": "一键限制最高车速"
+  },
+  "son": {
+    "tr": "Oyunu aç, araç sür ve Y tuşuna bas: o anki hızın üst sınır olur. Tekrar basınca sınır kalkar.",
+    "en": "Start the game, drive and press Y: your current speed becomes the limit. Press it again to remove the limit.",
+    "de": "Starte das Spiel, fahr los und drücke Y: Dein aktuelles Tempo wird zur Obergrenze. Drücke erneut, um sie aufzuheben.",
+    "fr": "Lancez le jeu, roulez et appuyez sur Y : votre vitesse actuelle devient la limite. Appuyez à nouveau pour la retirer.",
+    "es": "Abre el juego, conduce y pulsa Y: tu velocidad actual será el límite. Púlsala otra vez para quitarlo.",
+    "pt": "Abra o jogo, dirija e pressione Y: sua velocidade atual vira o limite. Pressione de novo para removê-lo.",
+    "ru": "Запустите игру, поезжайте и нажмите Y: текущая скорость станет пределом. Нажмите ещё раз, чтобы снять его.",
+    "zh": "启动游戏，驾驶时按 Y：当前车速即为上限。再按一次即可解除。"
+  }
+}

@@ -1,0 +1,11 @@
+# Derlenen dosyalar ve sürüm paketleri depoya değil, Releases bölümüne konur
+cikti/
+*.exe
+*.zip
+*.log
+__pycache__/
+# Yerel çalışma notları
+tasks/
+Speed-Lock.md
+Thumbs.db
+desktop.ini
