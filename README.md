@@ -2,6 +2,10 @@
 
 A VISE script for GTA VI story mode. Press one key while driving and your current speed becomes the top speed. Press it again and the limit is gone.
 
+[![Speed Lock in the game](resimler/tanitim.webp)](resimler/tanitim.mp4)
+
+**[Watch the video with sound](resimler/tanitim.mp4)** (35 seconds)
+
 [Türkçe aşağıda](#türkçe)
 
 ## What it does
@@ -86,6 +90,8 @@ Fan-made. Not affiliated with Rockstar Games.
 ## Türkçe
 
 GTA VI hikâye modu için VISE betiği. Araç sürerken tek tuşa basarsın, o anki hızın üst sınır olur. Tekrar basınca sınır kalkar.
+
+**[Tanıtım videosunu sesli izle](resimler/tanitim.mp4)** (35 saniye)
 
 - Araç sürerken `Y`'ye bas: araç o andaki hızını geçemez.
 - Gaz, fren ve direksiyon sende kalır. Mod gaza kendisi basmaz, yani hız sabitleyici değildir.
